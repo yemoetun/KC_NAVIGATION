@@ -180,7 +180,7 @@ This project is released under the [MIT License](LICENSE).
 
 ## Authors
 
-- **Damian KC** — [GitHub](https://github.com/damian-kc)
+- **yemoetun** — [GitHub](https://github.com/damian-kc)
 
 ---
 
