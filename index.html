@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>KC NAV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- PERMISSION SCREEN -->
+  <div id="permission-screen">
+    <div class="perm-logo"></div>
+    <div class="perm-title">KC NAV</div>
+    <div class="perm-subtitle">AI-powered voice navigator for Thailand. Grant permissions to get started.</div>
+
+    <div class="perm-item">
+      <div class="perm-icon loc">LOC</div>
+      <div class="perm-text">
+        <h3>Location Access</h3>
+        <p>To show your position and navigate routes</p>
+      </div>
+    </div>
+
+    <div class="perm-item">
+      <div class="perm-icon mic">MIC</div>
+      <div class="perm-text">
+        <h3>Microphone Access</h3>
+        <p>To understand your voice commands</p>
+      </div>
+    </div>
+
+    <button class="perm-btn" id="grant-btn">Allow and Continue</button>
+    <div class="perm-status" id="perm-status"></div>
+  </div>
+
+  <!-- MAP -->
+  <div id="map"></div>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="search-container">
+      <input type="text" class="search-input" id="search-input" placeholder="Search a place in Thailand..." autocomplete="off" />
+      <button class="search-btn" id="search-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      </button>
+      <div class="search-suggestions" id="suggestions"></div>
+    </div>
+    <button class="loc-reset-btn" id="loc-reset" title="Re-center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+    </button>
+  </div>
+
+  <!-- TURN INSTRUCTION BAR -->
+  <div class="turn-instruction" id="turn-instruction">
+    <div class="turn-icon" id="turn-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+      </svg>
+    </div>
+    <div class="turn-details">
+      <div class="turn-text" id="turn-text">Head north</div>
+      <div class="turn-dist" id="turn-dist"></div>
+    </div>
+  </div>
+
+  <!-- NAV ARROW -->
+  <div class="nav-arrow" id="nav-arrow">
+    <svg width="72" height="72" viewBox="0 0 80 80">
+      <defs>
+        <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#00d4ff"/>
+          <stop offset="100%" stop-color="#0088cc"/>
+        </linearGradient>
+      </defs>
+      <polygon points="40,8 60,60 40,48 20,60" fill="url(#arrowGrad)" stroke="#00d4ff" stroke-width="1.5" opacity="0.9"/>
+    </svg>
+  </div>
+
+  <!-- DISTANCE BADGE -->
+  <div class="distance-badge" id="distance-badge">
+    <span class="dist-val" id="dist-val">0 km</span>
+    <span id="dest-name">to destination</span>
+  </div>
+
+  <!-- BOTTOM PANEL -->
+  <div class="bottom-panel">
+    <div class="status-bar" id="status-bar">Tap the orb or search to navigate</div>
+
+    <div class="nav-confirm" id="nav-confirm">
+      <div class="nav-confirm-text" id="nav-confirm-text">Navigate to destination?</div>
+      <div class="nav-confirm-btns">
+        <button class="btn-yes" id="btn-nav-yes">Navigate</button>
+        <button class="btn-no" id="btn-nav-no">Cancel</button>
+      </div>
+    </div>
+
+    <button class="btn-stop-nav" id="btn-stop-nav">Stop Navigation</button>
+
+    <div class="orb-container" id="voice-orb">
+      <div class="orb-glow"></div>
+      <div class="orb-core"></div>
+      <div class="orb-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0V5a4 4 0 0 0-4-4z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18.5V23M8 23h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <svg class="orb-timer" viewBox="0 0 88 88">
+        <circle class="timer-circle" id="timer-circle" cx="44" cy="44" r="42"/>
+      </svg>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
